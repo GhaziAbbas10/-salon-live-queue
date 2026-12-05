@@ -1,6 +1,8 @@
 "use server";
 
+import { after } from "next/server";
 import { z } from "zod";
+import { autoNotify } from "@/lib/notify";
 import { normalizePkPhone } from "@/lib/queue/phone";
 import { accessKeyMatches, clientIp, newAccessKey, withinRateLimit } from "@/lib/server/security";
 import { serviceClient } from "@/lib/supabase/server";
@@ -57,6 +59,7 @@ export async function joinQueue(input: { slug: string; name: string; phone: stri
   }
 
   const row = (data as { ticket_id: string; is_existing: boolean }[])[0];
+  if (!row.is_existing) after(() => autoNotify(salon.id));
   // An existing ticket keeps its original key; this browser can view it but not cancel it.
   return { ok: true, ticketId: row.ticket_id, key: row.is_existing ? null : key, existing: row.is_existing };
 }
@@ -91,8 +94,10 @@ export async function leaveQueue(input: { slug: string; ticketId: string; key: s
     .update({ status: "cancelled", finished_at: new Date().toISOString() })
     .eq("id", ticketId)
     .eq("status", "waiting")
-    .select("id");
+    .select("salon_id");
   if (error) return { ok: false, error: "generic" };
   if (!updated?.length) return { ok: false, error: "not_waiting" };
+  const salonId = updated[0].salon_id as string;
+  after(() => autoNotify(salonId));
   return { ok: true };
 }

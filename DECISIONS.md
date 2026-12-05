@@ -38,3 +38,14 @@ Simplest-option choices made where the spec left room, with the reason.
 - **Live updates:** the page re-fetches the whole public snapshot (salon, chairs, `tickets_today`) on any realtime change, debounced by 250 ms. Ticket deletes (Reset demo) can't be filtered by salon in Supabase Realtime, so any ticket delete triggers a re-fetch.
 - **Alerts:** each alert ("get ready", "your turn") fires once per ticket; this is remembered in localStorage so reloads don't replay it. Sound needs a prior tap, so the Join button (and any tap on the ticket page) unlocks audio. Notifications use `new Notification()`; where a mobile browser only allows them from a service worker, the on-screen alert, chime and vibration still work.
 - **Real average service time** is floored at 1 minute so very fast demo services don't produce "Now" for everyone.
+
+## Staff dashboard (Milestone 3)
+
+- **Staff UI is English only.** The Urdu toggle (Milestone 7) covers the customer-facing pages: join, ticket, TV display and poster.
+- **Staff session cookie** `slq_staff_<slug>`: path `/s/<slug>`, httpOnly, SameSite=Lax, Secure in production, 12 h, signed with `SESSION_SECRET`, and it must carry the salon's id. PIN attempts (right or wrong) are limited to 5 per 10 minutes per IP and salon.
+- **Done** works on a called ticket too (if staff skip **Started**); the service time then counts from the call.
+- **Walk-ins can always be added**, even when the online queue is closed or full: staff decide who sits down.
+- **Remove** marks a waiting ticket `cancelled` (shown under "No-show / left" in the stats).
+- **WhatsApp buttons** are highlighted when a waiting customer is within `notify_when_ahead` of the front (or has been called) and hasn't been messaged yet. Tapping records `soon_alert_at` / `turn_alert_at` and the button then shows "✓ Sent hh:mm". Walk-ins without a phone get a disabled button.
+- **Automatic WhatsApp (`meta_cloud_api`)** runs after each join, leave, advance, removal and walk-in (in `after()`, so it never slows the response). Each alert is claimed by setting its timestamp first, so it's sent at most once. If sending fails the claim is released so staff can still send it by hand. It expects approved templates `queue_soon` (name, token, salon, link) and `queue_turn` (token, chair).
+- **Clock skew:** timers compare the device clock with database timestamps, so a device clock that's a few seconds off can make a timer briefly read 0:00. Negative values are clamped to zero.

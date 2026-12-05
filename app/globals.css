@@ -161,6 +161,48 @@ body {
     border: 1px solid var(--c-border);
   }
 
+  .btn-sm {
+    min-height: 40px;
+    padding: 0 0.9rem;
+    font-size: 0.875rem;
+  }
+  .btn-success {
+    background: color-mix(in srgb, var(--c-success) 14%, transparent);
+    color: var(--c-success);
+    border: 1px solid color-mix(in srgb, var(--c-success) 55%, transparent);
+  }
+  .btn-danger {
+    background: transparent;
+    color: var(--c-danger);
+    border: 1px solid color-mix(in srgb, var(--c-danger) 55%, transparent);
+  }
+  /* WhatsApp button that needs attention: customer is close or has been called. */
+  .btn-attention {
+    background: var(--c-success);
+    color: var(--c-bg);
+    border: 1px solid var(--c-success);
+    box-shadow: 0 0 calc(16px * var(--glow) + 2px) color-mix(in srgb, var(--c-success) 55%, transparent);
+    animation: pulse-ring 1.8s ease-in-out infinite;
+  }
+
+  .field {
+    height: 3rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--c-border);
+    background: var(--c-surface-2);
+    padding: 0 1rem;
+    font-size: 1rem;
+    color: var(--c-text);
+    outline: none;
+  }
+  .field::placeholder {
+    color: var(--c-muted);
+  }
+  .field:focus {
+    border-color: var(--c-primary);
+    box-shadow: 0 0 0 2px var(--c-primary);
+  }
+
   .progress-track {
     height: 3px;
     border-radius: 999px;
@@ -181,6 +223,16 @@ body {
   }
   50% {
     opacity: 0.35;
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.15);
   }
 }
 
