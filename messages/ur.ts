@@ -1,0 +1,106 @@
+import type { Messages } from "./en";
+
+// Urdu UI strings. Tokens and numbers stay in Latin digits (they're filled in
+// from {placeholders} as plain numbers).
+const ur: Messages = {
+  liveQueue: "لائیو قطار",
+  live: "لائیو",
+  reconnecting: "دوبارہ جڑ رہا ہے…",
+  queueOpen: "قطار کھلی ہے",
+  queueClosed: "قطار بند ہے",
+  rushHour: "رش کا وقت",
+  full: "بھری ہوئی",
+
+  waiting: "انتظار میں",
+  waitTime: "انتظار کا وقت",
+  estWait: "متوقع انتظار",
+  chairs: "کرسیاں {busy}/{total}",
+  aheadOfYou: "آپ سے آگے",
+  you: "آپ",
+
+  unitNow: "ابھی",
+  unitMin: "منٹ",
+  unitH: "گھنٹہ",
+
+  status_waiting: "انتظار میں",
+  status_called: "بلایا گیا",
+  status_in_service: "کرسی پر",
+  status_done: "مکمل",
+  status_no_show: "نہیں آئے",
+  status_cancelled: "قطار چھوڑ دی",
+
+  joinTitle: "قطار میں شامل ہوں",
+  joinSubtitle: "ابھی ٹوکن لیں، آپ کی باری آنے پر ہم آپ کو بتائیں گے۔",
+  yourName: "آپ کا نام",
+  whatsappNumber: "واٹس ایپ نمبر",
+  phonePlaceholder: "0300 1234567",
+  joinButton: "قطار میں شامل ہوں",
+  joining: "شامل ہو رہے ہیں…",
+  privacyNote: "آپ کا نمبر صرف آپ کی باری بتانے کے لیے استعمال ہوگا۔ دوسرے گاہک اسے کبھی نہیں دیکھ سکتے۔",
+  closedMessage: "قطار ابھی بند ہے۔ براہِ کرم کچھ دیر بعد دوبارہ دیکھیں۔",
+  nobodyWaiting: "کوئی انتظار میں نہیں۔ ابھی شامل ہوں اور سیدھے اندر آئیں۔",
+
+  error_name: "براہِ کرم اپنا نام لکھیں۔",
+  error_phone: "براہِ کرم پاکستانی موبائل نمبر لکھیں، مثلاً 0300 1234567۔",
+  error_closed: "معذرت، قطار ابھی بند ہے۔",
+  error_full: "معذرت، قطار ابھی بھری ہوئی ہے۔ براہِ کرم تھوڑی دیر بعد کوشش کریں۔",
+  error_rate: "بہت زیادہ کوششیں۔ براہِ کرم چند منٹ بعد دوبارہ کوشش کریں۔",
+  error_generic: "کچھ غلط ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔",
+
+  yourToken: "آپ کا ٹوکن",
+  ticketWaiting: "آپ قطار میں ہیں",
+  ticketCalled: "آپ کی باری! {chair}",
+  ticketInService: "آپ کرسی پر ہیں۔ لطف اٹھائیں!",
+  ticketDone: "سب ہو گیا۔ آنے کا شکریہ!",
+  ticketNoShow: "ہم نے آپ کا ٹوکن پکارا لیکن آپ نہیں ملے۔",
+  ticketCancelled: "آپ نے قطار چھوڑ دی۔",
+  ticketExpired: "یہ ٹکٹ اب فعال نہیں ہے۔ ٹکٹ صرف اسی دن کے لیے ہوتا ہے جس دن آپ شامل ہوئے۔",
+  joinAgain: "دوبارہ قطار میں شامل ہوں",
+  queueList: "قطار",
+
+  getReadyTitle: "تیار ہو جائیں!",
+  getReadyBody: "آپ سے آگے صرف {ahead} ہیں۔ براہِ کرم سیلون کی طرف روانہ ہو جائیں۔",
+  getReadyNext: "اگلی باری آپ کی ہے! براہِ کرم ابھی سیلون آ جائیں۔",
+  yourTurnTitle: "آپ کی باری",
+  yourTurnBody: "براہِ کرم اندر تشریف لائیں۔",
+  yourTurnChair: "{chair}",
+  imComing: "ٹھیک ہے، آ رہا ہوں",
+
+  leaveQueue: "قطار چھوڑیں",
+  leaveConfirm: "قطار چھوڑنی ہے؟ آپ کی جگہ ختم ہو جائے گی۔",
+  leaveYes: "ہاں، چھوڑ دیں",
+  leaveNo: "قطار میں رہیں",
+  leaving: "چھوڑ رہے ہیں…",
+
+  alertsTitle: "باری آنے پر الرٹ حاصل کریں",
+  alertsBody: "یہ صفحہ کھلا رکھیں۔ ہم آپ کو اس فون پر بھی اطلاع دیں گے۔",
+  alertsAllow: "الرٹ آن کریں",
+  alertsLater: "ابھی نہیں",
+
+  notifySoonTitle: "{token}: تیار ہو جائیں",
+  notifySoonBody: "آپ کی باری قریب ہے۔ براہِ کرم سیلون کی طرف روانہ ہو جائیں۔",
+  notifyTurnTitle: "{token}: اگلی باری آپ کی ہے",
+  notifyTurnBody: "براہِ کرم سیلون تشریف لائیں۔ کرسی: {chair}",
+  titleTurn: "🔔 {token}: آپ کی باری!",
+
+  nowServing: "اب باری",
+  nextUp: "اگلے",
+  nobodyNext: "کوئی انتظار میں نہیں",
+  chairFree: "خالی",
+  pleaseComeIn: "براہِ کرم تشریف لائیں",
+  scanToJoin: "قطار میں شامل ہونے کے لیے اسکین کریں",
+  orVisit: "یا جائیں",
+  waitingCount: "انتظار میں",
+  newJoinerWait: "ابھی شامل ہوں تو انتظار",
+  fullscreen: "فل اسکرین",
+  displayClosed: "قطار بند ہے",
+
+  posterHeadline: "انتظار سے بچیں",
+  posterSub: "قطار میں شامل ہونے کے لیے اسکین کریں",
+  posterStep1: "فون کیمرے سے کوڈ اسکین کریں",
+  posterStep2: "اپنا نام اور واٹس ایپ نمبر درج کریں",
+  posterStep3: "باری آنے پر ہم آپ کو بتائیں گے",
+  printPoster: "پوسٹر پرنٹ کریں",
+};
+
+export default ur;

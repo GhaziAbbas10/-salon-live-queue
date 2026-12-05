@@ -27,7 +27,8 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-poppins), var(--font-inter), ui-sans-serif, sans-serif;
-  --font-urdu: var(--font-nastaliq), serif;
+  /* Latin tokens and digits in Poppins, Urdu letters fall through to Nastaliq. */
+  --font-urdu: var(--font-latin-in-urdu), var(--font-nastaliq), serif;
 }
 
 html,
@@ -41,9 +42,23 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-[dir="rtl"] body,
-[lang="ur"] {
+/* Urdu pages: Nastaliq everywhere (headings too) with room for its tall letters. */
+[lang="ur"],
+[lang="ur"] .font-heading,
+[lang="ur"] .font-sans {
   font-family: var(--font-urdu);
+}
+[lang="ur"] {
+  line-height: 1.9;
+}
+/* Unlayered, so it beats the tight line-heights of Tailwind's text-* sizes. */
+[lang="ur"] :is(p, label, h1, h2, h3) {
+  line-height: 1.9;
+}
+/* English islands inside Urdu pages (e.g. tokens, phone numbers) keep Latin fonts. */
+[lang="ur"] [lang="en"] {
+  font-family: var(--font-sans);
+  line-height: normal;
 }
 
 @layer components {

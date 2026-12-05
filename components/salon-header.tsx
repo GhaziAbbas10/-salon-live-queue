@@ -1,6 +1,6 @@
 "use client";
 
-import { useT } from "@/components/i18n";
+import { LanguageToggle, useT } from "@/components/i18n";
 import { Pill } from "@/components/ui";
 import type { LiveStatus } from "@/lib/live/use-live-queue";
 import type { Salon } from "@/lib/types";
@@ -39,15 +39,18 @@ export function SalonHeader({ salon, status }: { salon: Salon; status: LiveStatu
         <SalonLogo salon={salon} />
         <span className="truncate font-heading text-lg font-bold">{salon.name}</span>
       </div>
-      {status === "live" ? (
-        <Pill tone="success" live>
-          {t("live")}
-        </Pill>
-      ) : (
-        <span role="status">
-          <Pill tone="warning">{t("reconnecting")}</Pill>
-        </span>
-      )}
+      <div className="flex shrink-0 items-center gap-2">
+        {status === "live" ? (
+          <Pill tone="success" live>
+            {t("live")}
+          </Pill>
+        ) : (
+          <span role="status">
+            <Pill tone="warning">{t("reconnecting")}</Pill>
+          </span>
+        )}
+        <LanguageToggle />
+      </div>
     </header>
   );
 }

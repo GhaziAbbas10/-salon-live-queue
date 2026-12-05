@@ -28,7 +28,7 @@ export default async function PosterPage({ params }: PageProps<"/s/[slug]/poster
   const steps = [en.posterStep1, en.posterStep2, en.posterStep3];
 
   return (
-    <main className="flex flex-col items-center gap-4 px-4 py-6 print:p-0">
+    <main dir="ltr" lang="en" className="flex flex-col items-center gap-4 px-4 py-6 print:p-0">
       <div className="no-print flex w-full max-w-[210mm] items-center justify-between gap-3">
         <p className="text-sm text-muted">A4 portrait. Turn on &quot;Background graphics&quot; in the print dialog.</p>
         <PrintButton label={en.printPoster} />

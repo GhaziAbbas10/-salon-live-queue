@@ -68,7 +68,7 @@ export function AdminDashboard({ initial, appUrl }: { initial: AdminSnapshot; ap
     whatsappHref(salon, appUrl, ticket, contacts[ticket.id], kind, chairs.find((c) => c.id === ticket.chair_id)?.label ?? "");
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-5">
+    <main dir="ltr" lang="en" className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-5">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <SalonLogo salon={salon} />

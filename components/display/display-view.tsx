@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useT } from "@/components/i18n";
+import { LanguageToggle, useT } from "@/components/i18n";
 import { SalonLogo } from "@/components/salon-header";
 import { Pill } from "@/components/ui";
 import type { QueueSnapshot } from "@/lib/live/snapshot";
@@ -42,6 +42,7 @@ export function DisplayView({ initial, qr, joinUrl }: { initial: QueueSnapshot; 
           ) : (
             <Pill tone="warning">{t("reconnecting")}</Pill>
           )}
+          <LanguageToggle />
           <FullscreenButton label={t("fullscreen")} />
         </div>
       </header>

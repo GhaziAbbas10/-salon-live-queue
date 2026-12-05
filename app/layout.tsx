@@ -13,12 +13,24 @@ const poppins = Poppins({
   display: "swap",
 });
 
+// Latin letters/digits on Urdu pages (tokens, numbers, names). No fallback
+// face, so Urdu letters skip it and fall through to Nastaliq.
+const latinInUrdu = Poppins({
+  variable: "--font-latin-in-urdu",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
+
 const nastaliq = Noto_Nastaliq_Urdu({
   variable: "--font-nastaliq",
   subsets: ["arabic"],
   weight: ["400", "700"],
   display: "swap",
   preload: false,
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -37,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${poppins.variable} ${nastaliq.variable} h-full antialiased`}
+      className={`${inter.variable} ${poppins.variable} ${latinInUrdu.variable} ${nastaliq.variable} h-full antialiased`}
       style={themeToCssVars(PRESETS["neon-night"])}
     >
       <body className="app-bg min-h-full">{children}</body>

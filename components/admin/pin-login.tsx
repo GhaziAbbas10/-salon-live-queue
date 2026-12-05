@@ -27,7 +27,7 @@ export function PinLogin({ salon }: { salon: Salon }) {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-6 px-4">
+    <main dir="ltr" lang="en" className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-6 px-4">
       <div className="flex items-center gap-3">
         <SalonLogo salon={salon} size={48} />
         <div>
