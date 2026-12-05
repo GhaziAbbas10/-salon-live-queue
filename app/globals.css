@@ -20,6 +20,8 @@
   --color-warning: var(--c-warning);
   --color-danger: var(--c-danger);
   --color-on-token: var(--c-token-text);
+  --color-qr-fg: var(--c-qr-fg);
+  --color-qr-bg: var(--c-qr-bg);
 
   --radius-card: var(--radius);
 
@@ -249,6 +251,39 @@ body {
 
 .animate-slide-up {
   animation: slide-up 320ms ease-out both;
+}
+
+/* A4 poster: a real-size sheet on screen, exactly one page when printed. */
+.poster-sheet {
+  width: 210mm;
+  height: 297mm;
+  max-width: 100%;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body,
+  .app-bg {
+    background: none !important;
+  }
+  .no-print,
+  nextjs-portal {
+    display: none !important;
+  }
+  .poster-sheet {
+    max-width: none;
+    box-shadow: none;
+    break-after: avoid;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

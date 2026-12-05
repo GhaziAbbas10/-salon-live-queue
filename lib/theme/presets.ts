@@ -16,6 +16,8 @@ export const COLOR_KEYS = [
   "tokenFrom",
   "tokenTo",
   "tokenText",
+  "qrFg",
+  "qrBg",
 ] as const;
 
 export type ColorKey = (typeof COLOR_KEYS)[number];
@@ -64,6 +66,8 @@ export const PRESETS: Record<PresetId, ThemeTokens> = {
       tokenFrom: "#3B82F6",
       tokenTo: "#1E40AF",
       tokenText: "#FFFFFF",
+      qrFg: "#050B1F",
+      qrBg: "#FFFFFF",
     },
   },
   "clean-light": {
@@ -89,6 +93,8 @@ export const PRESETS: Record<PresetId, ThemeTokens> = {
       tokenFrom: "#7C3AED",
       tokenTo: "#4C1D95",
       tokenText: "#FFFFFF",
+      qrFg: "#0F172A",
+      qrBg: "#FFFFFF",
     },
   },
 };

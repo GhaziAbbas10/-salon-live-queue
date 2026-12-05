@@ -79,6 +79,25 @@ const en = {
   notifyTurnTitle: "{token}: your turn is next",
   notifyTurnBody: "Please come to the salon. Chair: {chair}",
   titleTurn: "🔔 {token}: your turn!",
+
+  nowServing: "Now serving",
+  nextUp: "Next up",
+  nobodyNext: "No one waiting",
+  chairFree: "Free",
+  pleaseComeIn: "Please come in",
+  scanToJoin: "Scan to join the queue",
+  orVisit: "or visit",
+  waitingCount: "Waiting",
+  newJoinerWait: "Wait if you join now",
+  fullscreen: "Fullscreen",
+  displayClosed: "The queue is closed",
+
+  posterHeadline: "Skip the wait",
+  posterSub: "Scan to join the queue",
+  posterStep1: "Scan the code with your phone camera",
+  posterStep2: "Enter your name and WhatsApp number",
+  posterStep3: "We'll tell you when it's your turn",
+  printPoster: "Print poster",
 };
 
 export default en;

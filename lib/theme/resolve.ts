@@ -89,6 +89,8 @@ const CSS_VAR_NAMES: Record<ColorKey, string> = {
   tokenFrom: "--c-token-from",
   tokenTo: "--c-token-to",
   tokenText: "--c-token-text",
+  qrFg: "--c-qr-fg",
+  qrBg: "--c-qr-bg",
 };
 
 /** CSS custom properties for a theme, ready for a `style` prop. */

@@ -49,3 +49,9 @@ Simplest-option choices made where the spec left room, with the reason.
 - **WhatsApp buttons** are highlighted when a waiting customer is within `notify_when_ahead` of the front (or has been called) and hasn't been messaged yet. Tapping records `soon_alert_at` / `turn_alert_at` and the button then shows "✓ Sent hh:mm". Walk-ins without a phone get a disabled button.
 - **Automatic WhatsApp (`meta_cloud_api`)** runs after each join, leave, advance, removal and walk-in (in `after()`, so it never slows the response). Each alert is claimed by setting its timestamp first, so it's sent at most once. If sending fails the claim is released so staff can still send it by hand. It expects approved templates `queue_soon` (name, token, salon, link) and `queue_turn` (token, chair).
 - **Clock skew:** timers compare the device clock with database timestamps, so a device clock that's a few seconds off can make a timer briefly read 0:00. Negative values are clamped to zero.
+
+## TV display and poster (Milestone 4)
+
+- **QR colours are theme tokens** (`qrFg` / `qrBg`), defaulting to dark on white in both presets. QR codes must stay dark-on-light to scan reliably, so they aren't tied to the page background.
+- **Display layout** is built for a 16:9 landscape TV: chairs on the left ("Now serving"; called tokens in the primary colour with "Please come in", in-chair tokens in green), and on the right the waiting count, the wait for someone joining now, the next 5 tokens and the join QR. Token size scales with the number of chairs so labels never wrap. A **Fullscreen** button hides itself once fullscreen. When the queue is closed the QR is hidden.
+- **Poster** is always bilingual (English + Urdu) whatever the salon's default language, and always prints dark ink on white paper with the brand colour as accents, to save ink and stay readable. It's exactly A4 (`@page { size: A4; margin: 0 }`); "Background graphics" must be on in the print dialog for the colour bands.
