@@ -57,7 +57,7 @@ export const PRESETS: Record<PresetId, ThemeTokens> = {
       border: "rgba(90, 170, 255, 0.38)",
       text: "#EAF1FF",
       muted: "#9AAED3",
-      primary: "#2F7BFF",
+      primary: "#2563EB",
       primaryText: "#FFFFFF",
       accent: "#38BDF8",
       success: "#34D399",

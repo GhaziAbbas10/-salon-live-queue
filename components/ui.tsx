@@ -8,7 +8,8 @@ const TONE_TEXT: Record<Tone, string> = {
   danger: "text-danger",
   accent: "text-accent",
   muted: "text-muted",
-  primary: "text-primary",
+  // Small text on dark surfaces needs the brighter accent colour for contrast.
+  primary: "text-accent",
 };
 
 /** "● LIVE QUEUE" style badge. */
