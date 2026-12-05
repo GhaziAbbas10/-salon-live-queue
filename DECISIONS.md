@@ -55,3 +55,14 @@ Simplest-option choices made where the spec left room, with the reason.
 - **QR colours are theme tokens** (`qrFg` / `qrBg`), defaulting to dark on white in both presets. QR codes must stay dark-on-light to scan reliably, so they aren't tied to the page background.
 - **Display layout** is built for a 16:9 landscape TV: chairs on the left ("Now serving"; called tokens in the primary colour with "Please come in", in-chair tokens in green), and on the right the waiting count, the wait for someone joining now, the next 5 tokens and the join QR. Token size scales with the number of chairs so labels never wrap. A **Fullscreen** button hides itself once fullscreen. When the queue is closed the QR is hidden.
 - **Poster** is always bilingual (English + Urdu) whatever the salon's default language, and always prints dark ink on white paper with the brand colour as accents, to save ink and stay readable. It's exactly A4 (`@page { size: A4; margin: 0 }`); "Background graphics" must be on in the print dialog for the colour bands.
+
+## Owner console (Milestone 5)
+
+- **Login:** `OWNER_PASSWORD` is compared in constant time (SHA-256 of both sides), limited to 5 attempts per 10 minutes per IP, then an owner session cookie (`slq_owner`, path `/`, 12 h, same signing as staff) is set.
+- **Layout:** `/owner` lists salons with their join/admin/display/poster links (copy buttons) and a **New salon** form (name, slug, 6-digit staff PIN, number of chairs, named "Chair 1…N"). Each salon is edited at `/owner/s/<id>`.
+- **Chairs are disabled, never deleted**, so past tickets keep their chair. A chair can't be disabled while a customer is called or in it.
+- **Theme editor:** preset, one brand colour, optional individual colour overrides, corner radius and glow, with a live phone-sized preview. Only hex colours are offered by the pickers; translucent preset colours (dot grid, borders) follow the preset.
+- **Logos:** PNG, JPG or WebP up to 1 MB (SVG is refused because it can carry scripts). Stored in the public `logos` bucket as `<salon id>/<timestamp>.<ext>`; the previous file is deleted on replace/remove. Server-action body limit raised to 2 MB for this.
+- **Changing a slug** changes all links and QR codes and logs that salon's staff out (their cookie is scoped to the old path). The form warns about this.
+- **Theme changes** reach open customer pages on their next reload (the theme is applied on the server); queue data stays live.
+- **Not built:** deleting salons and toggling `is_demo` (not in the spec). The demo salon comes from the seed.
