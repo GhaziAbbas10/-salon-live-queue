@@ -28,3 +28,13 @@ Simplest-option choices made where the spec left room, with the reason.
 ## Phone numbers
 
 - Only Pakistani **mobile** numbers (`3XXXXXXXXX` after the country code) are accepted, since alerts go to WhatsApp. Landlines and foreign numbers are rejected.
+
+## Customer pages (Milestone 2)
+
+- **Ticket page access:** the ticket id (a random UUID) is enough to *view* a ticket page, since it shows only public queue data. The access key (`?k=`, 192 random bits, stored only as a SHA-256 hash) is needed to **Leave queue**. This lets staff WhatsApp a `{link}` without ever storing the raw key.
+- **Same phone joins again:** they get their existing ticket back, but without its key (we can't recover it from the hash), so they can watch it but can't cancel it from the new device. This does reveal to someone who types in another person's number that the number has a ticket and what its token is, but never any name.
+- **Reopening `/s/[slug]`** on the same phone redirects back to the saved ticket only while it's still active today (waiting, called or in chair).
+- **Join limits:** 10 joins per IP per salon per 10 minutes. The rate limiter fails open, so a database hiccup never blocks real customers.
+- **Live updates:** the page re-fetches the whole public snapshot (salon, chairs, `tickets_today`) on any realtime change, debounced by 250 ms. Ticket deletes (Reset demo) can't be filtered by salon in Supabase Realtime, so any ticket delete triggers a re-fetch.
+- **Alerts:** each alert ("get ready", "your turn") fires once per ticket; this is remembered in localStorage so reloads don't replay it. Sound needs a prior tap, so the Join button (and any tap on the ticket page) unlocks audio. Notifications use `new Notification()`; where a mobile browser only allows them from a service worker, the on-screen alert, chime and vibration still work.
+- **Real average service time** is floored at 1 minute so very fast demo services don't produce "Now" for everyone.
