@@ -66,3 +66,14 @@ Simplest-option choices made where the spec left room, with the reason.
 - **Changing a slug** changes all links and QR codes and logs that salon's staff out (their cookie is scoped to the old path). The form warns about this.
 - **Theme changes** reach open customer pages on their next reload (the theme is applied on the server); queue data stays live.
 - **Not built:** deleting salons and toggling `is_demo` (not in the spec). The demo salon comes from the seed.
+
+## Landing page and /demo (Milestone 6)
+
+- **Landing page** (`/`) follows the video's story: rush hour → paper tokens → live queue → WhatsApp alert → straight to the chair, with **See live demo** and **Get this for your salon** (wa.me link to `NEXT_PUBLIC_SALES_WHATSAPP` with a pre-filled message; the button is hidden if the variable is empty). It's English only and fully static. The product is called "Live Queue" for now; rename it in `app/page.tsx` and `components/demo/demo-screen.tsx`.
+- **/demo** always uses the salon with slug `demo`, and 404s unless it's flagged `is_demo`. Its three panels are real pages in iframes rendered at device size (phone 390px wide, dashboard 1180px, TV 1600×900) and scaled to fit, so they look like the real screens and stay live through realtime.
+- **PIN-free staff panel:** `/demo/staff` sets a staff session for the demo salon only (refused unless `is_demo`) and redirects to its dashboard. The demo PIN is public anyway.
+- **Simulate rush hour** first clears today's demo tickets and opens the queue. Then it fills every chair (services started 4–24 minutes ago), adds 3 walk-ins, then the phone's online ticket "Ali Raza" (4th in line, 3 ahead), then 2 more walk-ins: 8 walk-ins in total.
+- **Auto-play** runs one step every 8 seconds: call someone to a free chair, or finish a random busy chair (which calls the next), or press Started on a called one; about 30% of steps also add a walk-in (up to 10 waiting). It never finishes the phone's own ticket, and it pauses itself once that customer is called, so the phone stays on "Your turn". Demo services are given realistic 12–25 minute start times so the wait estimates and stats look like a real salon.
+- **Reset demo** deletes today's demo tickets and the day's token counter (tokens restart at A-1).
+- **Server-side checks:** every demo action re-checks `is_demo` and is rate-limited (200 per 10 minutes per IP).
+- The phone panel's ticket is remembered in localStorage, so reloading `/demo` mid-pitch keeps the phone on its ticket.

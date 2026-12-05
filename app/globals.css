@@ -99,6 +99,7 @@ body {
   /* Pill badge with a small dot: "● LIVE QUEUE". Colour via `color`. */
   .pill {
     display: inline-flex;
+    width: fit-content;
     align-items: center;
     gap: 0.45rem;
     padding: 0.3rem 0.75rem;
