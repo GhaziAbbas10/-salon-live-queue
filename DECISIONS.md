@@ -77,3 +77,7 @@ Simplest-option choices made where the spec left room, with the reason.
 - **Reset demo** deletes today's demo tickets and the day's token counter (tokens restart at A-1).
 - **Server-side checks:** every demo action re-checks `is_demo` and is rate-limited (200 per 10 minutes per IP).
 - The phone panel's ticket is remembered in localStorage, so reloading `/demo` mid-pitch keeps the phone on its ticket.
+
+## Deployment
+
+- **Vercel functions run in Seoul (`icn1`)**, set in `vercel.json`, because the Supabase project is in `ap-northeast-2` (Seoul). Every page does several database round trips, so keeping the server next to the database matters far more than its distance from the customer. If the Supabase project moves, change the region here to match.
