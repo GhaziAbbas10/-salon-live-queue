@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+/*
+ * Every colour comes from theme tokens (--c-*), set as inline CSS variables
+ * from lib/theme. Components use only these utilities / classes, never raw
+ * colours, so each salon can be re-skinned from the owner console.
+ */
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-bg-2: var(--c-bg-2);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-border);
+  --color-fg: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-primary: var(--c-primary);
+  --color-on-primary: var(--c-primary-text);
+  --color-accent: var(--c-accent);
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --color-danger: var(--c-danger);
+  --color-on-token: var(--c-token-text);
+
+  --radius-card: var(--radius);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-urdu: var(--font-nastaliq), serif;
+}
+
+html,
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+[dir="rtl"] body,
+[lang="ur"] {
+  font-family: var(--font-urdu);
+}
+
+@layer components {
+  /* Page background: dark gradient + faint dot grid (dots vanish in light themes). */
+  .app-bg {
+    background-color: var(--c-bg);
+    background-image:
+      radial-gradient(var(--c-dot) 1px, transparent 1px),
+      linear-gradient(180deg, var(--c-bg) 0%, var(--c-bg-2) 100%);
+    background-size: 22px 22px, 100% 100%;
+    background-attachment: fixed;
+    color: var(--c-text);
+  }
+
+  /* Card with a thin glowing outline. Glow strength comes from --glow. */
+  .card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    box-shadow:
+      0 0 calc(22px * var(--glow)) color-mix(in srgb, var(--c-accent) calc(var(--glow) * 40%), transparent),
+      inset 0 0 calc(14px * var(--glow)) color-mix(in srgb, var(--c-accent) calc(var(--glow) * 12%), transparent),
+      var(--card-shadow);
+  }
+
+  /* Outline variants for queue rows. */
+  .card-success {
+    border-color: var(--c-success);
+    box-shadow:
+      0 0 calc(18px * var(--glow)) color-mix(in srgb, var(--c-success) calc(var(--glow) * 45%), transparent),
+      var(--card-shadow);
+  }
+  .card-primary {
+    border-color: var(--c-primary);
+    box-shadow:
+      0 0 calc(18px * var(--glow)) color-mix(in srgb, var(--c-primary) calc(var(--glow) * 55%), transparent),
+      var(--card-shadow);
+  }
+  .card-warning {
+    border-color: var(--c-warning);
+  }
+
+  /* The big token card: solid gradient with huge numerals. */
+  .token-card {
+    background: linear-gradient(135deg, var(--c-token-from) 0%, var(--c-token-to) 100%);
+    color: var(--c-token-text);
+    border-radius: var(--radius);
+    box-shadow:
+      0 0 calc(40px * var(--glow)) color-mix(in srgb, var(--c-token-from) calc(var(--glow) * 60%), transparent),
+      var(--card-shadow);
+  }
+
+  /* Pill badge with a small dot: "● LIVE QUEUE". Colour via `color`. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .pill::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: currentColor;
+    box-shadow: 0 0 calc(8px * var(--glow) + 1px) currentColor;
+  }
+  .pill-live::before {
+    animation: pulse-dot 1.6s ease-in-out infinite;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    border-radius: calc(var(--radius) * 0.7);
+    font-weight: 700;
+    transition: transform 120ms ease, filter 120ms ease, opacity 120ms ease;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--c-primary);
+    color: var(--c-primary-text);
+    box-shadow: 0 0 calc(20px * var(--glow)) color-mix(in srgb, var(--c-primary) calc(var(--glow) * 60%), transparent);
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+  .btn-ghost {
+    background: var(--c-surface-2);
+    color: var(--c-text);
+    border: 1px solid var(--c-border);
+  }
+
+  .progress-track {
+    height: 3px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--c-success) 18%, transparent);
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--c-success);
+    transition: width 1s linear;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 320ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
