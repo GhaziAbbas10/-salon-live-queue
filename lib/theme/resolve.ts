@@ -97,7 +97,7 @@ export function themeToCssVars(tokens: ThemeTokens, logoUrl?: string | null): Re
     "--radius": `${tokens.radius}px`,
     "--glow": String(tokens.glow),
     "--card-shadow": tokens.cardShadow,
-    "color-scheme": tokens.scheme,
+    colorScheme: tokens.scheme,
   };
   for (const key of COLOR_KEYS) vars[CSS_VAR_NAMES[key]] = tokens.colors[key];
   if (logoUrl) vars["--logo-url"] = `url(${JSON.stringify(logoUrl)})`;
