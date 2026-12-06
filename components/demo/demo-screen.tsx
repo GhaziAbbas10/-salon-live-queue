@@ -58,7 +58,12 @@ export function DemoScreen({ slug }: { slug: string }) {
         return;
       }
       setLog(res.message);
-      if (res.phoneStatus && res.phoneStatus !== "waiting") {
+      if (phoneRef.current && res.phoneStatus === null) {
+        // The phone's ticket was deleted (e.g. Reset demo in another tab): stop
+        // instead of moving the queue with nobody to watch it.
+        setLog("The demo was reset elsewhere. Auto-play stopped. Press “Simulate rush hour” to start again.");
+        setAutoPlay(false);
+      } else if (res.phoneStatus && res.phoneStatus !== "waiting") {
         setLog(`${res.message} · Customer's turn! Auto-play paused.`);
         setAutoPlay(false);
       }
